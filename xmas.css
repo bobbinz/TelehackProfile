@@ -1,0 +1,51 @@
+#xmas-lights-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.xmas-wire {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #333;
+}
+
+.xmas-bulb {
+  position: absolute;
+  top: 6px;
+  width: 14px;
+  height: 24px;
+  border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 0 10px 2px var(--bulb-glow, rgba(255, 255, 255, 0.5)),
+              0 0 20px 4px var(--bulb-glow, rgba(255, 255, 255, 0.3));
+  animation: xmas-twinkle 1.8s ease-in-out infinite;
+  transition: opacity 1.8s ease-in, filter 2.3s ease-in, box-shadow 2.8s ease-in;
+}
+
+.xmas-bulb.broken {
+  height: 8px;
+  border-radius: 0 0 3px 3px;
+  background: #555 !important;
+  box-shadow: none !important;
+  animation: none;
+  opacity: 0.35;
+  filter: none;
+  transition: opacity 0.2s ease-out, filter 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.glass-shard {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  pointer-events
