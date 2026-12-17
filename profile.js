@@ -271,18 +271,6 @@ function BuildWireSvg(count) {
 	return svg;
 }
 
-	if (d) {
-		var path = document.createElementNS(svgNS, "path");
-		path.setAttribute("d", d);
-		path.setAttribute("fill", "none");
-		path.setAttribute("stroke", "#333");
-		path.setAttribute("stroke-width", "2");
-		svg.appendChild(path);
-	}
-
-	return svg;
-}
-
 function InitXmasLights() {
 	if (!IsDecember) {
 		return;
