@@ -9,6 +9,11 @@
 	overflow: visible;
 }
 
+body {
+	padding-top: 56px;
+	box-sizing: border-box;
+}
+
 #xmas-lights-container .xmas-bulb {
 	position: absolute;
 	top: 6px;
