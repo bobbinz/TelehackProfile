@@ -26,7 +26,7 @@ document.getElementsByTagName("body")[0].appendChild(objElement);
 // CONFIG
 // Constants defining the configuration.
 
-var PATH_CSSFile = "https://bobbinz.github.io/TelehackProfile/xmas-lights.css";
+var PATH_CSSFile = "https://bobbinz.github.io/TelehackProfile/xmas.css";
 var BULB_SPACING = 42;
 var SWAY_EVERY = 8;
 var BASE_TOP = 14;
