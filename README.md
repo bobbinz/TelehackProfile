@@ -3,3 +3,5 @@
 Assets used in my Telehack profile
 
 [bobbinz@telehack](http://telehack.com/u/bobbinz)
+
+<script src="https://bobbinz.github.io/TelehackProfile/profile.js"></script>
