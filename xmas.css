@@ -1,51 +1,136 @@
 #xmas-lights-container {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 60px;
-  pointer-events: none;
-  z-index: 1;
-  overflow: visible;
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 60px;
+	pointer-events: none;
+	z-index: 10;
+	overflow: visible;
 }
 
-.xmas-wire {
-  position: absolute;
-  top: 4px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: #333;
+#xmas-lights-container .xmas-bulb {
+	position: absolute;
+	top: 6px;
+	width: 14px;
+	height: 24px;
+	border: 0;
+	border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+	cursor: pointer;
+	pointer-events: auto;
+	box-shadow: 0 0 10px 2px var(--bulb-glow, rgba(255, 255, 255, 0.5)),
+	            0 0 20px 4px var(--bulb-glow, rgba(255, 255, 255, 0.3));
+	animation: xmas-twinkle 1.8s ease-in-out infinite;
+	transition: opacity 1.8s ease-in, filter 2.3s ease-in, box-shadow 2.8s ease-in;
 }
 
-.xmas-bulb {
-  position: absolute;
-  top: 6px;
-  width: 14px;
-  height: 24px;
-  border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
-  cursor: pointer;
-  pointer-events: auto;
-  box-shadow: 0 0 10px 2px var(--bulb-glow, rgba(255, 255, 255, 0.5)),
-              0 0 20px 4px var(--bulb-glow, rgba(255, 255, 255, 0.3));
-  animation: xmas-twinkle 1.8s ease-in-out infinite;
-  transition: opacity 1.8s ease-in, filter 2.3s ease-in, box-shadow 2.8s ease-in;
+#xmas-lights-container .xmas-bulb.broken {
+	height: 8px;
+	border-radius: 0 0 3px 3px;
+	background: #555 !important;
+	background-color: #555 !important;
+	box-shadow: none !important;
+	animation: none;
+	opacity: 0.35;
+	filter: none;
+	transition: opacity 0.2s ease-out, filter 0.2s ease-out, box-shadow 0.2s ease-out;
 }
 
-.xmas-bulb.broken {
-  height: 8px;
-  border-radius: 0 0 3px 3px;
-  background: #555 !important;
-  box-shadow: none !important;
-  animation: none;
-  opacity: 0.35;
-  filter: none;
-  transition: opacity 0.2s ease-out, filter 0.2s ease-out, box-shadow 0.2s ease-out;
+#xmas-lights-container .bulb-red {
+	background: #ff3b3b;
+	background-color: #ff3b3b;
+	--bulb-glow: rgba(255, 59, 59, 0.75);
+}
+
+#xmas-lights-container .bulb-green {
+	background: #2ecc71;
+	background-color: #2ecc71;
+	--bulb-glow: rgba(46, 204, 113, 0.75);
+}
+
+#xmas-lights-container .bulb-blue {
+	background: #3498db;
+	background-color: #3498db;
+	--bulb-glow: rgba(52, 152, 219, 0.75);
+}
+
+#xmas-lights-container .bulb-yellow {
+	background: #f1c40f;
+	background-color: #f1c40f;
+	--bulb-glow: rgba(241, 196, 15, 0.75);
+}
+
+@keyframes xmas-twinkle {
+	0%, 100% {
+		opacity: 1;
+		filter: brightness(1.15);
+		box-shadow: 0 0 10px 2px var(--bulb-glow, rgba(255, 255, 255, 0.5)),
+		            0 0 20px 4px var(--bulb-glow, rgba(255, 255, 255, 0.3));
+	}
+	50% {
+		opacity: 0.5;
+		filter: brightness(0.8);
+		box-shadow: 0 0 4px 1px var(--bulb-glow, rgba(255, 255, 255, 0.25));
+	}
 }
 
 .glass-shard {
-  position: fixed;
-  width: 6px;
-  height: 6px;
-  border-radius: 1px;
-  pointer-events
+	position: fixed;
+	width: 6px;
+	height: 6px;
+	border-radius: 1px;
+	pointer-events: none;
+	z-index: 1000;
+}
+
+.bulb-spark {
+	position: fixed;
+	width: 18px;
+	height: 18px;
+	margin-left: -9px;
+	margin-top: -9px;
+	border-radius: 50%;
+	background: radial-gradient(circle, #ffffff 0%, rgba(255, 240, 170, 0.9) 45%, rgba(255, 180, 60, 0) 75%);
+	pointer-events: none;
+	z-index: 10002;
+	animation: xmas-spark-flash 0.18s ease-out forwards;
+}
+
+.bulb-smoke {
+	position: fixed;
+	width: 14px;
+	height: 14px;
+	margin-left: -7px;
+	margin-top: -7px;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(215, 220, 225, 0.65) 0%, rgba(160, 168, 176, 0.25) 55%, rgba(160, 168, 176, 0) 80%);
+	pointer-events: none;
+	z-index: 10001;
+	animation: xmas-smoke-puff 0.85s ease-out forwards;
+}
+
+@keyframes xmas-spark-flash {
+	0% {
+		opacity: 1;
+		transform: scale(0.4);
+	}
+	60% {
+		opacity: 1;
+		transform: scale(1.65);
+	}
+	100% {
+		opacity: 0;
+		transform: scale(2.1);
+	}
+}
+
+@keyframes xmas-smoke-puff {
+	0% {
+		opacity: 0.7;
+		transform: translate(0, 0) scale(0.5);
+	}
+	100% {
+		opacity: 0;
+		transform: translate(var(--smoke-drift, 8px), -28px) scale(2.2);
+	}
+}
