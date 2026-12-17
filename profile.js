@@ -239,33 +239,37 @@ function WireBulb(bulb, colorClass) {
 
 function BuildWireSvg(count) {
 	var svgNS = "http://www.w3.org/2000/svg";
+	var width = window.innerWidth || document.documentElement.clientWidth || 800;
+	var height = BASE_TOP + SWAY_AMOUNT + 24;
 	var svg = document.createElementNS(svgNS, "svg");
+	var path = document.createElementNS(svgNS, "path");
+	var startY = Math.round(BASE_TOP);
+	var endY = Math.round(BASE_TOP);
+	var d = "M 0 " + startY;
+
 	svg.setAttribute("class", "xmas-wire-svg");
-	svg.setAttribute("width", "100%");
-	svg.setAttribute("height", (BASE_TOP + SWAY_AMOUNT + 28) + "");
-	svg.style.position = "absolute";
-	svg.style.top = "0";
-	svg.style.left = "0";
-	svg.style.pointerEvents = "none";
-	svg.style.overflow = "visible";
+	svg.setAttribute("width", width);
+	svg.setAttribute("height", height);
+	svg.style.width = width + "px";
 
-	var samplesPerCycle = 24;
-	var totalCycles = Math.ceil(count / SWAY_EVERY);
-	var d = "";
-
-	for (var c = 0; c < totalCycles; c++) {
-		var startIndex = c * SWAY_EVERY;
-		var endIndex = Math.min(startIndex + SWAY_EVERY, count - 1);
-
-		for (var s = 0; s <= samplesPerCycle; s++) {
-			var t = s / samplesPerCycle;
-			var bulbPos = startIndex + t * (endIndex - startIndex);
-			var x = bulbPos * BULB_SPACING + 22;
-			var y = BASE_TOP + Math.sin(t * Math.PI * 2) * SWAY_AMOUNT - 2;
-
-			d += (s === 0 && c === 0 ? "M " : " L ") + x.toFixed(1) + " " + y.toFixed(1);
-		}
+	for (var i = 0; i < count; i++) {
+		var x = i * BULB_SPACING + 23;
+		var cycleIndex = i % SWAY_EVERY;
+		var cycleProgress = cycleIndex / SWAY_EVERY;
+		var y = Math.round(BASE_TOP + Math.sin(cycleProgress * Math.PI * 2) * SWAY_AMOUNT);
+		d += " L " + x + " " + y;
 	}
+
+	d += " L " + width + " " + endY;
+
+	path.setAttribute("d", d);
+	path.setAttribute("fill", "none");
+	path.setAttribute("stroke", "#222222");
+	path.setAttribute("stroke-width", "2");
+	svg.appendChild(path);
+
+	return svg;
+}
 
 	if (d) {
 		var path = document.createElementNS(svgNS, "path");
