@@ -77,27 +77,27 @@ body {
   background-color: rgba(0, 0, 0, 0.13);
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
   pointer-events: none;
-  animation: scan 20s linear infinite;
+  animation: scan 8s linear infinite;
 }
 
 .scan::before,
 .scan::after {
   content: '';
   display: block;
-  height: 60%;
-  top: -350%;
+  height: 100%;
+  top: -120%;
 }
 
 .scan::after {
-  top: -1100%;
+  top: -240%;
 }
 
 @keyframes scan {
   0% {
-    top: -10vh;
+    top: -15vh;
   }
 
   100% {
-    top: 100%;
+    top: 105vh;
   }
 }
