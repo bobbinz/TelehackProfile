@@ -69,8 +69,8 @@ body {
 .scan,
 .scan::before,
 .scan::after {
+  position: fixed;
   min-width: 100vw;
-  position: absolute;
   left: 0;
   width: 100%;
   height: 10%;
