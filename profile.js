@@ -23,8 +23,7 @@ objElement.className = 'scan';
 document.getElementsByTagName("body")[0].appendChild(objElement);
 
 ///////////////////////////////
-// CONFIG
-// Constants defining the configuration.
+// LIGHTS CONFIG
 
 var PATH_CSSFile = "https://bobbinz.github.io/TelehackProfile/xmas.css";
 var BULB_SPACING = 42;
@@ -42,6 +41,16 @@ var HEX_MAP = {
 };
 
 ///////////////////////////////
+// SNOW CONFIG
+
+var SNOW_FLAKE_COUNT = 36;
+var SNOW_SYMBOLS = ["*", "•", "❄"];
+var SNOW_MIN_SIZE_PX = 10;
+var SNOW_MAX_SIZE_PX = 20;
+var SNOW_MIN_DURATION_S = 7;
+var SNOW_MAX_DURATION_S = 15;
+
+///////////////////////////////
 // DECEMBER CHECK & STYLESHEET
 
 var IsDecember = (new Date().getMonth() === 11);
@@ -56,7 +65,7 @@ if (IsDecember) {
 }
 
 ///////////////////////////////
-// FUNCTIONAL CODE
+// LIGHTS CODE
 
 var audioCtx = null;
 var hasClicked = false;
@@ -70,7 +79,7 @@ window.addEventListener("click", MarkClicked, { passive: true });
 
 function EnsureAudio() {
 	var AudioContextClass = window.AudioContext || window.webkitAudioContext;
-	if (!AudioContextClass) {
+	if (!AudioContextClass) {f
 		return null;
 	}
 
@@ -284,6 +293,8 @@ function InitXmasLights() {
 	objElement.id = "xmas-lights-container";
 	body.appendChild(objElement);
 
+	InitSnow();
+
 	var count = Math.max(1, Math.floor(window.innerWidth / BULB_SPACING));
 	objElement.appendChild(BuildWireSvg(count));
 
@@ -309,4 +320,56 @@ if (document.readyState === "loading") {
 	document.addEventListener("DOMContentLoaded", InitXmasLights, { once: true });
 } else {
 	InitXmasLights();
+}
+
+///////////////////////////////
+// SNOW CODE
+
+function EnsureSnowContainer() {
+	var body = document.getElementsByTagName("body")[0];
+	var snowContainer = document.getElementById("xmas-snow-container");
+
+	if (!snowContainer && body) {
+		snowContainer = document.createElement("div");
+		snowContainer.id = "xmas-snow-container";
+		body.appendChild(snowContainer);
+	}
+
+	return snowContainer;
+}
+
+function CreateSnowflake(index, total) {
+	var flake = document.createElement("div");
+	var size = Math.round(SNOW_MIN_SIZE_PX + Math.random() * (SNOW_MAX_SIZE_PX - SNOW_MIN_SIZE_PX));
+	var duration = (SNOW_MIN_DURATION_S + Math.random() * (SNOW_MAX_DURATION_S - SNOW_MIN_DURATION_S)).toFixed(2);
+	var delay = (-Math.random() * parseFloat(duration)).toFixed(2);
+	var drift = ((Math.random() * 60) - 30).toFixed(1) + "px";
+	var leftPercent = (((index + Math.random() * 0.8) / total) * 100).toFixed(2);
+	var symbol = SNOW_SYMBOLS[index % SNOW_SYMBOLS.length];
+
+	flake.className = "xmas-snowflake";
+	flake.textContent = symbol;
+	flake.style.left = leftPercent + "%";
+	flake.style.fontSize = size + "px";
+	flake.style.opacity = (0.45 + Math.random() * 0.5).toFixed(2);
+	flake.style.setProperty("--snow-drift", drift);
+	flake.style.animationDuration = duration + "s";
+	flake.style.animationDelay = delay + "s";
+
+	return flake;
+}
+
+function InitSnow() {
+	if (!IsDecember) {
+		return;
+	}
+
+	var snowContainer = EnsureSnowContainer();
+	if (!snowContainer || snowContainer.querySelector(".xmas-snowflake")) {
+		return;
+	}
+
+	for (var i = 0; i < SNOW_FLAKE_COUNT; i++) {
+		snowContainer.appendChild(CreateSnowflake(i, SNOW_FLAKE_COUNT));
+	}
 }
