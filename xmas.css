@@ -168,10 +168,17 @@ body {
 	0% {
 		transform: translate3d(0, -24px, 0);
 	}
+	25% {
+		transform: translate3d(var(--snow-drift, 18px), 25vh, 0);
+	}
 	50% {
-		transform: translate3d(var(--snow-drift, 18px), 50vh, 0);
+		transform: translate3d(0, 50vh, 0);
+	}
+	75% {
+		transform: translate3d(calc(var(--snow-drift, 18px) * -1), 75vh, 0);
 	}
 	100% {
 		transform: translate3d(0, 105vh, 0);
 	}
+}
 }
